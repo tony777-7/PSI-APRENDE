@@ -62,6 +62,9 @@ namespace PSI_APRENDE
                         textBox3.Text,
                         textBox4.Text
                     );
+                    comboBoxProfesional.Items.Add(
+                    textBox1.Text + " - " + textBox2.Text
+                    );
 
                     MessageBox.Show("Profesional registrado correctamente");
 
@@ -80,30 +83,20 @@ namespace PSI_APRENDE
 
         private void button3_Click(object sender, EventArgs e)
         {
-            if (textBox5.Text == "" || textBox6.Text == "" ||
-        textBox7.Text == "" || textBox8.Text == "")
+            if (comboBoxProfesional.SelectedIndex == -1 ||
+       comboBoxRol.SelectedIndex == -1 ||
+       textBox6.Text == "" ||
+       textBox7.Text == "")
             {
                 MessageBox.Show("Complete todos los campos");
                 return;
             }
+            string profesional = comboBoxProfesional.Text.Split('-')[0].Trim();
 
-            bool existeProfesional = false;
-            foreach (DataGridViewRow fila in dataGridView1.Rows)
-            {
-                if (Convert.ToString(fila.Cells[0].Value) == textBox5.Text)
-                {
-                    existeProfesional = true;
-                }
-            }
-
-            if (existeProfesional == false)
-            {
-                MessageBox.Show("El profesional no está registrado");
-                return;
-            }
             foreach (DataGridViewRow fila in dataGridView2.Rows)
             {
-                if (Convert.ToString(fila.Cells[0].Value) == textBox6.Text)
+                if (!fila.IsNewRow &&
+                    Convert.ToString(fila.Cells[0].Value) == textBox6.Text)
                 {
                     MessageBox.Show("El usuario ya existe");
                     return;
@@ -111,17 +104,20 @@ namespace PSI_APRENDE
             }
             dataGridView2.Rows.Add(
                 textBox6.Text,
-                textBox5.Text,
-                textBox8.Text,
+                profesional,
+                comboBoxRol.Text,
                 "Activo"
             );
 
             MessageBox.Show("Cuenta creada correctamente");
-            textBox5.Clear();
+
+            comboBoxProfesional.SelectedIndex = -1;
+            comboBoxRol.SelectedIndex = -1;
+
             textBox6.Clear();
             textBox7.Clear();
-            textBox8.Clear();
         }
+
 
         private void button2_Click(object sender, EventArgs e)
         {

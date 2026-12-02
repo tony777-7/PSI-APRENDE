@@ -3,9 +3,15 @@ namespace PSI_APRENDE
 {
     public partial class Form2 : Form
     {
+        private Usuario usuarioActual;
         public Form2()
         {
             InitializeComponent();
+        }
+
+        public Form2(Usuario usuario) : this()
+        {
+            usuarioActual = usuario;
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -19,6 +25,11 @@ namespace PSI_APRENDE
 
         private void button2_Click(object sender, EventArgs e)
         {
+            if (usuarioActual == null)
+            {
+                MessageBox.Show("No se ha identificado al usuario");
+                return;
+            }
             Form4 seguimiento = new Form4();
             this.Hide();
             seguimiento.ShowDialog();
@@ -27,6 +38,11 @@ namespace PSI_APRENDE
 
         private void button3_Click(object sender, EventArgs e)
         {
+            if (usuarioActual is not Administrador || !usuarioActual.Activo)
+            {
+                MessageBox.Show("Solo el administrador puede acceder a este módulo");
+                return;
+            }
             Form5 administracion = new Form5();
             this.Hide();
             administracion.ShowDialog();
@@ -62,6 +78,16 @@ namespace PSI_APRENDE
             {
                 MessageBox.Show("Error: " + error.Message);
             }
+        }
+
+        private void Form2_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pictureBox2_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
