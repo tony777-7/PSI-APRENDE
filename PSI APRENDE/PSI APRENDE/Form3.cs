@@ -38,7 +38,21 @@ namespace PSI_APRENDE
 
         private void dataGridView2_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-
+            if (e.RowIndex >= 0)
+            {
+                int fila = e.RowIndex;
+                textBox4.Text = Convert.ToString(dataGridView2.Rows[fila].Cells[0].Value);
+                textBox5.Text = Convert.ToString(dataGridView2.Rows[fila].Cells[1].Value);
+                DateTime fecha;
+                if (DateTime.TryParse(
+                    Convert.ToString(dataGridView2.Rows[fila].Cells[2].Value),
+                    out fecha))
+                {
+                    dtpFechaCita.Value = fecha;
+                }
+                comboBoxEstadoCita.SelectedItem =
+                    Convert.ToString(dataGridView2.Rows[fila].Cells[3].Value);
+            }
         }
 
         private void txtNombre_TextChanged(object sender, EventArgs e)
@@ -226,10 +240,9 @@ namespace PSI_APRENDE
                 dataGridView2.Rows.Add(
                     textBox4.Text,
                     textBox5.Text,
-                    textBox6.Text,
-                    textBox7.Text
+                    dtpFechaCita.Value.ToString("dd/MM/yyyy HH:mm"),
+                    comboBoxEstadoCita.Text
                 );
-
                 MessageBox.Show("Cita registrada correctamente");
                 LimpiarCita();
             }
@@ -243,34 +256,51 @@ namespace PSI_APRENDE
        dataGridView2.CurrentRow.IsNewRow)
             {
                 MessageBox.Show("Seleccione una cita");
+                return;
             }
-            else
+
+            if (ValidarCita() == true)
             {
-                if (ValidarCita() == true)
-                {
-                    int fila = dataGridView2.CurrentRow.Index;
-
-                    dataGridView2.Rows[fila].Cells[0].Value = textBox4.Text;
-                    dataGridView2.Rows[fila].Cells[1].Value = textBox5.Text;
-                    dataGridView2.Rows[fila].Cells[2].Value = textBox6.Text;
-                    dataGridView2.Rows[fila].Cells[3].Value = textBox7.Text;
-
-                    MessageBox.Show("Cita modificada correctamente");
-                }
+                int fila = dataGridView2.CurrentRow.Index;
+                dataGridView2.Rows[fila].Cells[0].Value = textBox4.Text;
+                dataGridView2.Rows[fila].Cells[1].Value = textBox5.Text;
+                dataGridView2.Rows[fila].Cells[2].Value =
+                    dtpFechaCita.Value.ToString("dd/MM/yyyy HH:mm");
+                dataGridView2.Rows[fila].Cells[3].Value =
+                    comboBoxEstadoCita.Text;
+                MessageBox.Show("Cita modificada correctamente");
+                LimpiarCita();
             }
         }
 
         // BOTON CANCELAR CITA
         private void button6_Click(object sender, EventArgs e)
         {
-            if (dataGridView2.CurrentRow == null || dataGridView2.CurrentRow.IsNewRow)
+            if (dataGridView2.CurrentRow == null ||
+        dataGridView2.CurrentRow.IsNewRow)
             {
                 MessageBox.Show("Seleccione una cita");
+                return;
             }
-            else
+            int fila = dataGridView2.CurrentRow.Index;
+            if (Convert.ToString(dataGridView2.Rows[fila].Cells[3].Value) == "Cancelada")
             {
-                dataGridView2.CurrentRow.Cells["Estado"].Value = "Cancelada";
+                MessageBox.Show("Esta cita ya está cancelada");
+                return;
+            }
+            DialogResult respuesta = MessageBox.Show(
+                "¿Está seguro de cancelar esta cita?",
+                "Confirmar cancelación",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (respuesta == DialogResult.Yes)
+            {
+                dataGridView2.Rows[fila].Cells[3].Value = "Cancelada";
+
                 MessageBox.Show("Cita cancelada correctamente");
+                LimpiarCita();
             }
         }
 
@@ -300,34 +330,27 @@ namespace PSI_APRENDE
         private bool ValidarCita()
         {
             if (textBox4.Text == "" ||
-                textBox5.Text == "" ||
-                textBox6.Text == "" ||
-                textBox7.Text == "")
+        textBox5.Text == "" ||
+        comboBoxEstadoCita.SelectedIndex == -1)
             {
                 MessageBox.Show("Complete todos los campos de la cita");
                 return false;
             }
-            // Comprobar que la fecha sea válida
-            DateTime fecha;
-            if (DateTime.TryParse(textBox5.Text, out fecha) == false)
-            {
-                MessageBox.Show("Ingrese una fecha válida");
-                return false;
-            }
-            // No permitir fechas anteriores a hoy
-            if (fecha.Date < DateTime.Today)
+
+            if (dtpFechaCita.Value < DateTime.Now)
             {
                 MessageBox.Show("No puede registrar citas en fechas pasadas");
                 return false;
             }
+
             return true;
         }
         private void LimpiarCita()
         {
             textBox4.Clear();
             textBox5.Clear();
-            textBox6.Clear();
-            textBox7.Clear();
+            dtpFechaCita.Value = DateTime.Now.AddMinutes(5);
+            comboBoxEstadoCita.SelectedItem = "Programada";
         }
 
     }

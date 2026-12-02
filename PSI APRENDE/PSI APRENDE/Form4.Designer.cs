@@ -66,7 +66,7 @@
             label1.Location = new Point(52, 9);
             label1.Margin = new Padding(4, 0, 4, 0);
             label1.Name = "label1";
-            label1.Size = new Size(368, 32);
+            label1.Size = new Size(463, 41);
             label1.TabIndex = 0;
             label1.Text = "SEGUIMIENTO DE ATENCIONES";
             // 
@@ -77,7 +77,7 @@
             label2.Location = new Point(52, 50);
             label2.Margin = new Padding(4, 0, 4, 0);
             label2.Name = "label2";
-            label2.Size = new Size(111, 20);
+            label2.Size = new Size(132, 25);
             label2.TabIndex = 1;
             label2.Text = "Buscar Paciente";
             // 
@@ -86,7 +86,7 @@
             textBox1.Location = new Point(55, 84);
             textBox1.Margin = new Padding(4, 3, 4, 3);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(816, 27);
+            textBox1.Size = new Size(816, 32);
             textBox1.TabIndex = 2;
             textBox1.TextChanged += textBox1_TextChanged;
             // 
@@ -97,16 +97,16 @@
             label3.Location = new Point(50, 123);
             label3.Margin = new Padding(4, 0, 4, 0);
             label3.Name = "label3";
-            label3.Size = new Size(113, 20);
+            label3.Size = new Size(137, 25);
             label3.TabIndex = 3;
             label3.Text = "Fecha de sesion";
             // 
             // dateTimePicker1
             // 
-            dateTimePicker1.Location = new Point(52, 163);
+            dateTimePicker1.Location = new Point(52, 151);
             dateTimePicker1.Margin = new Padding(4, 3, 4, 3);
             dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(302, 27);
+            dateTimePicker1.Size = new Size(302, 32);
             dateTimePicker1.TabIndex = 4;
             // 
             // label4
@@ -116,16 +116,16 @@
             label4.Location = new Point(564, 123);
             label4.Margin = new Padding(4, 0, 4, 0);
             label4.Name = "label4";
-            label4.Size = new Size(121, 20);
+            label4.Size = new Size(144, 25);
             label4.TabIndex = 5;
             label4.Text = "Tipo de atencion";
             // 
             // textBox2
             // 
-            textBox2.Location = new Point(564, 163);
+            textBox2.Location = new Point(560, 154);
             textBox2.Margin = new Padding(4, 3, 4, 3);
             textBox2.Name = "textBox2";
-            textBox2.Size = new Size(311, 27);
+            textBox2.Size = new Size(311, 32);
             textBox2.TabIndex = 6;
             // 
             // label5
@@ -135,7 +135,7 @@
             label5.Location = new Point(564, 193);
             label5.Margin = new Padding(4, 0, 4, 0);
             label5.Name = "label5";
-            label5.Size = new Size(161, 20);
+            label5.Size = new Size(194, 25);
             label5.TabIndex = 7;
             label5.Text = "Estado de seguimiento";
             // 
@@ -146,7 +146,7 @@
             label6.Location = new Point(52, 193);
             label6.Margin = new Padding(4, 0, 4, 0);
             label6.Name = "label6";
-            label6.Size = new Size(83, 20);
+            label6.Size = new Size(100, 25);
             label6.TabIndex = 8;
             label6.Text = "Profesional";
             // 
@@ -155,7 +155,7 @@
             textBox3.Location = new Point(565, 216);
             textBox3.Margin = new Padding(4, 3, 4, 3);
             textBox3.Name = "textBox3";
-            textBox3.Size = new Size(310, 27);
+            textBox3.Size = new Size(310, 32);
             textBox3.TabIndex = 9;
             // 
             // textBox4
@@ -163,7 +163,7 @@
             textBox4.Location = new Point(55, 216);
             textBox4.Margin = new Padding(4, 3, 4, 3);
             textBox4.Name = "textBox4";
-            textBox4.Size = new Size(302, 27);
+            textBox4.Size = new Size(302, 32);
             textBox4.TabIndex = 10;
             // 
             // label7
@@ -173,7 +173,7 @@
             label7.Location = new Point(55, 257);
             label7.Margin = new Padding(4, 0, 4, 0);
             label7.Name = "label7";
-            label7.Size = new Size(137, 20);
+            label7.Size = new Size(160, 25);
             label7.TabIndex = 11;
             label7.Text = "Actividad realizada";
             // 
@@ -182,7 +182,7 @@
             textBox5.Location = new Point(52, 280);
             textBox5.Margin = new Padding(4, 3, 4, 3);
             textBox5.Name = "textBox5";
-            textBox5.Size = new Size(819, 27);
+            textBox5.Size = new Size(819, 32);
             textBox5.TabIndex = 12;
             // 
             // button2
@@ -223,10 +223,10 @@
             // 
             label8.AutoSize = true;
             label8.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label8.Location = new Point(41, 405);
+            label8.Location = new Point(41, 394);
             label8.Margin = new Padding(4, 0, 4, 0);
             label8.Name = "label8";
-            label8.Size = new Size(234, 20);
+            label8.Size = new Size(291, 25);
             label8.TabIndex = 16;
             label8.Text = "Historial de sesiones del paciente";
             // 
@@ -290,18 +290,21 @@
             // Estado
             // 
             Estado.HeaderText = "Estado";
+            Estado.MinimumWidth = 6;
             Estado.Name = "Estado";
             Estado.ReadOnly = true;
             // 
             // Profesional
             // 
             Profesional.HeaderText = "Profesional";
+            Profesional.MinimumWidth = 6;
             Profesional.Name = "Profesional";
             Profesional.ReadOnly = true;
             // 
             // Actividad
             // 
             Actividad.HeaderText = "Actividad realizada";
+            Actividad.MinimumWidth = 6;
             Actividad.Name = "Actividad";
             Actividad.ReadOnly = true;
             // 
@@ -334,7 +337,7 @@
             // 
             // Form4
             // 
-            AutoScaleDimensions = new SizeF(9F, 20F);
+            AutoScaleDimensions = new SizeF(11F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(232, 244, 243);
             ClientSize = new Size(984, 636);
