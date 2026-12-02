@@ -115,5 +115,17 @@ namespace PSI_APRENDE
         {
 
         }
+
+        private void btnOlvideContrasena_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show(
+            "Si olvidaste tu contraseña, solicita un restablecimiento " +
+             "al administrador autorizado de PSI APRENDE.\n\n" +
+             "Por seguridad, el sistema no muestra las contraseñas.",
+             "Recuperación de acceso",
+             MessageBoxButtons.OK,
+             MessageBoxIcon.Information
+    );
+        }
     }
 }

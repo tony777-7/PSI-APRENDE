@@ -22,10 +22,10 @@
 
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
             tabpage = new TabControl();
             tabPage1 = new TabPage();
             dataGridView1 = new DataGridView();
@@ -48,6 +48,9 @@
             txtNombre = new TextBox();
             label1 = new Label();
             tabPage2 = new TabPage();
+            comboBoxProfesionalCita = new ComboBox();
+            comboBoxPacienteCita = new ComboBox();
+            comboBoxEstadoCita = new ComboBox();
             dtpFechaCita = new DateTimePicker();
             dataGridView2 = new DataGridView();
             Paciente = new DataGridViewTextBoxColumn();
@@ -67,7 +70,7 @@
             label8 = new Label();
             label7 = new Label();
             button7 = new Button();
-            comboBoxEstadoCita = new ComboBox();
+            IdCita = new DataGridViewTextBoxColumn();
             tabpage.SuspendLayout();
             tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
@@ -117,25 +120,25 @@
             dataGridView1.AllowUserToResizeRows = false;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.BackgroundColor = Color.White;
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = Color.FromArgb(23, 107, 115);
-            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle5.ForeColor = Color.White;
-            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
-            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(23, 107, 115);
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle1.ForeColor = Color.White;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGridView1.ColumnHeadersHeight = 35;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { ID, Nombre, Apellido, Telefono, FechaNacimiento });
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = Color.White;
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle6.ForeColor = Color.FromArgb(36, 55, 70);
-            dataGridViewCellStyle6.SelectionBackColor = Color.FromArgb(63, 167, 160);
-            dataGridViewCellStyle6.SelectionForeColor = Color.White;
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
-            dataGridView1.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.White;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle2.ForeColor = Color.FromArgb(36, 55, 70);
+            dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(63, 167, 160);
+            dataGridViewCellStyle2.SelectionForeColor = Color.White;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dataGridView1.DefaultCellStyle = dataGridViewCellStyle2;
             dataGridView1.EnableHeadersVisualStyles = false;
             dataGridView1.GridColor = Color.FromArgb(220, 235, 233);
             dataGridView1.Location = new Point(46, 388);
@@ -319,6 +322,8 @@
             // tabPage2
             // 
             tabPage2.BackColor = Color.White;
+            tabPage2.Controls.Add(comboBoxProfesionalCita);
+            tabPage2.Controls.Add(comboBoxPacienteCita);
             tabPage2.Controls.Add(comboBoxEstadoCita);
             tabPage2.Controls.Add(dtpFechaCita);
             tabPage2.Controls.Add(dataGridView2);
@@ -341,12 +346,43 @@
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Citas";
             // 
+            // comboBoxProfesionalCita
+            // 
+            comboBoxProfesionalCita.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBoxProfesionalCita.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            comboBoxProfesionalCita.FormattingEnabled = true;
+            comboBoxProfesionalCita.Location = new Point(628, 115);
+            comboBoxProfesionalCita.Name = "comboBoxProfesionalCita";
+            comboBoxProfesionalCita.Size = new Size(339, 31);
+            comboBoxProfesionalCita.TabIndex = 18;
+            // 
+            // comboBoxPacienteCita
+            // 
+            comboBoxPacienteCita.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBoxPacienteCita.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            comboBoxPacienteCita.FormattingEnabled = true;
+            comboBoxPacienteCita.Location = new Point(76, 115);
+            comboBoxPacienteCita.Name = "comboBoxPacienteCita";
+            comboBoxPacienteCita.Size = new Size(330, 31);
+            comboBoxPacienteCita.TabIndex = 17;
+            // 
+            // comboBoxEstadoCita
+            // 
+            comboBoxEstadoCita.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBoxEstadoCita.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            comboBoxEstadoCita.FormattingEnabled = true;
+            comboBoxEstadoCita.Items.AddRange(new object[] { "Programada", "", "Realizada", "", "Cancelada" });
+            comboBoxEstadoCita.Location = new Point(628, 226);
+            comboBoxEstadoCita.Name = "comboBoxEstadoCita";
+            comboBoxEstadoCita.Size = new Size(339, 31);
+            comboBoxEstadoCita.TabIndex = 16;
+            // 
             // dtpFechaCita
             // 
             dtpFechaCita.CustomFormat = "dd/MM/yyyy HH:mm";
             dtpFechaCita.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             dtpFechaCita.Format = DateTimePickerFormat.Custom;
-            dtpFechaCita.Location = new Point(43, 223);
+            dtpFechaCita.Location = new Point(76, 223);
             dtpFechaCita.Name = "dtpFechaCita";
             dtpFechaCita.ShowUpDown = true;
             dtpFechaCita.Size = new Size(330, 30);
@@ -358,28 +394,28 @@
             dataGridView2.AllowUserToDeleteRows = false;
             dataGridView2.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView2.BackgroundColor = Color.White;
-            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle7.BackColor = Color.FromArgb(23, 107, 115);
-            dataGridViewCellStyle7.Font = new Font("Segoe UI Black", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle7.ForeColor = Color.White;
-            dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.True;
-            dataGridView2.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.FromArgb(23, 107, 115);
+            dataGridViewCellStyle3.Font = new Font("Segoe UI Black", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle3.ForeColor = Color.White;
+            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
+            dataGridView2.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
             dataGridView2.ColumnHeadersHeight = 35;
             dataGridView2.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dataGridView2.Columns.AddRange(new DataGridViewColumn[] { Paciente, Profesional, Fecha, Estado });
-            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle8.BackColor = Color.White;
-            dataGridViewCellStyle8.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle8.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle8.SelectionBackColor = Color.FromArgb(63, 167, 160);
-            dataGridViewCellStyle8.SelectionForeColor = Color.White;
-            dataGridViewCellStyle8.WrapMode = DataGridViewTriState.False;
-            dataGridView2.DefaultCellStyle = dataGridViewCellStyle8;
+            dataGridView2.Columns.AddRange(new DataGridViewColumn[] { Paciente, Profesional, Fecha, Estado, IdCita });
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = Color.White;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle4.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle4.SelectionBackColor = Color.FromArgb(63, 167, 160);
+            dataGridViewCellStyle4.SelectionForeColor = Color.White;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
+            dataGridView2.DefaultCellStyle = dataGridViewCellStyle4;
             dataGridView2.EnableHeadersVisualStyles = false;
             dataGridView2.GridColor = Color.FromArgb(220, 235, 233);
-            dataGridView2.Location = new Point(76, 425);
+            dataGridView2.Location = new Point(88, 428);
             dataGridView2.MultiSelect = false;
             dataGridView2.Name = "dataGridView2";
             dataGridView2.RowHeadersWidth = 51;
@@ -416,7 +452,7 @@
             // 
             label12.AutoSize = true;
             label12.Font = new Font("Tahoma", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label12.Location = new Point(27, 377);
+            label12.Location = new Point(87, 378);
             label12.Name = "label12";
             label12.Size = new Size(226, 24);
             label12.TabIndex = 13;
@@ -430,7 +466,7 @@
             button6.FlatStyle = FlatStyle.Flat;
             button6.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button6.ForeColor = Color.White;
-            button6.Location = new Point(657, 291);
+            button6.Location = new Point(710, 291);
             button6.Name = "button6";
             button6.Size = new Size(213, 52);
             button6.TabIndex = 12;
@@ -446,7 +482,7 @@
             button5.FlatStyle = FlatStyle.Flat;
             button5.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button5.ForeColor = Color.FromArgb(23, 107, 115);
-            button5.Location = new Point(357, 291);
+            button5.Location = new Point(398, 291);
             button5.Name = "button5";
             button5.Size = new Size(213, 52);
             button5.TabIndex = 11;
@@ -462,7 +498,7 @@
             button4.FlatStyle = FlatStyle.Flat;
             button4.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button4.ForeColor = Color.White;
-            button4.Location = new Point(53, 291);
+            button4.Location = new Point(100, 291);
             button4.Name = "button4";
             button4.Size = new Size(213, 52);
             button4.TabIndex = 10;
@@ -472,21 +508,21 @@
             // 
             // textBox7
             // 
-            textBox7.Location = new Point(571, 223);
+            textBox7.Location = new Point(628, 224);
             textBox7.Name = "textBox7";
             textBox7.Size = new Size(330, 32);
             textBox7.TabIndex = 8;
             // 
             // textBox5
             // 
-            textBox5.Location = new Point(571, 115);
+            textBox5.Location = new Point(628, 113);
             textBox5.Name = "textBox5";
             textBox5.Size = new Size(330, 32);
             textBox5.TabIndex = 6;
             // 
             // textBox4
             // 
-            textBox4.Location = new Point(43, 115);
+            textBox4.Location = new Point(76, 115);
             textBox4.Name = "textBox4";
             textBox4.Size = new Size(330, 32);
             textBox4.TabIndex = 5;
@@ -495,7 +531,7 @@
             // 
             label11.AutoSize = true;
             label11.Font = new Font("Segoe UI Variable Display", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label11.Location = new Point(43, 187);
+            label11.Location = new Point(76, 187);
             label11.Name = "label11";
             label11.Size = new Size(110, 22);
             label11.TabIndex = 4;
@@ -505,7 +541,7 @@
             // 
             label10.AutoSize = true;
             label10.Font = new Font("Segoe UI Variable Display", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label10.Location = new Point(43, 77);
+            label10.Location = new Point(76, 77);
             label10.Name = "label10";
             label10.Size = new Size(83, 24);
             label10.TabIndex = 3;
@@ -515,7 +551,7 @@
             // 
             label9.AutoSize = true;
             label9.Font = new Font("Segoe UI Variable Display", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label9.Location = new Point(571, 77);
+            label9.Location = new Point(628, 79);
             label9.Name = "label9";
             label9.Size = new Size(99, 22);
             label9.TabIndex = 2;
@@ -526,7 +562,7 @@
             // 
             label8.AutoSize = true;
             label8.Font = new Font("Segoe UI Variable Display", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label8.Location = new Point(571, 187);
+            label8.Location = new Point(628, 187);
             label8.Name = "label8";
             label8.Size = new Size(123, 20);
             label8.TabIndex = 1;
@@ -559,16 +595,12 @@
             button7.UseVisualStyleBackColor = false;
             button7.Click += button7_Click;
             // 
-            // comboBoxEstadoCita
+            // IdCita
             // 
-            comboBoxEstadoCita.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboBoxEstadoCita.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            comboBoxEstadoCita.FormattingEnabled = true;
-            comboBoxEstadoCita.Items.AddRange(new object[] { "Programada", "", "Realizada", "", "Cancelada" });
-            comboBoxEstadoCita.Location = new Point(562, 224);
-            comboBoxEstadoCita.Name = "comboBoxEstadoCita";
-            comboBoxEstadoCita.Size = new Size(339, 31);
-            comboBoxEstadoCita.TabIndex = 16;
+            IdCita.HeaderText = "ID";
+            IdCita.MinimumWidth = 6;
+            IdCita.Name = "IdCita";
+            IdCita.ReadOnly = true;
             // 
             // Form3
             // 
@@ -638,5 +670,8 @@
         private Button button7;
         private DateTimePicker dtpFechaCita;
         private ComboBox comboBoxEstadoCita;
+        private ComboBox comboBoxPacienteCita;
+        private ComboBox comboBoxProfesionalCita;
+        private DataGridViewTextBoxColumn IdCita;
     }
 }
