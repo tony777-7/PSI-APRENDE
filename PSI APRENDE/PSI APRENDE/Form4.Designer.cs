@@ -55,6 +55,9 @@
             Actividad = new DataGridViewTextBoxColumn();
             button4 = new Button();
             button7 = new Button();
+            comboBoxCita = new ComboBox();
+            comboBoxTipoAtencion = new ComboBox();
+            comboBoxEstadoSesion = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
@@ -113,7 +116,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label4.Location = new Point(564, 123);
+            label4.Location = new Point(560, 121);
             label4.Margin = new Padding(4, 0, 4, 0);
             label4.Name = "label4";
             label4.Size = new Size(144, 25);
@@ -132,7 +135,7 @@
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Segoe UI", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label5.Location = new Point(564, 193);
+            label5.Location = new Point(560, 193);
             label5.Margin = new Padding(4, 0, 4, 0);
             label5.Name = "label5";
             label5.Size = new Size(194, 25);
@@ -152,7 +155,7 @@
             // 
             // textBox3
             // 
-            textBox3.Location = new Point(565, 216);
+            textBox3.Location = new Point(560, 221);
             textBox3.Margin = new Padding(4, 3, 4, 3);
             textBox3.Name = "textBox3";
             textBox3.Size = new Size(310, 32);
@@ -160,7 +163,7 @@
             // 
             // textBox4
             // 
-            textBox4.Location = new Point(55, 216);
+            textBox4.Location = new Point(55, 221);
             textBox4.Margin = new Padding(4, 3, 4, 3);
             textBox4.Name = "textBox4";
             textBox4.Size = new Size(302, 32);
@@ -210,7 +213,7 @@
             button1.FlatStyle = FlatStyle.Flat;
             button1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button1.ForeColor = Color.White;
-            button1.Location = new Point(41, 343);
+            button1.Location = new Point(50, 343);
             button1.Margin = new Padding(4, 3, 4, 3);
             button1.Name = "button1";
             button1.Size = new Size(391, 48);
@@ -335,12 +338,44 @@
             button7.UseVisualStyleBackColor = false;
             button7.Click += button7_Click;
             // 
+            // comboBoxCita
+            // 
+            comboBoxCita.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBoxCita.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            comboBoxCita.FormattingEnabled = true;
+            comboBoxCita.Location = new Point(55, 87);
+            comboBoxCita.Name = "comboBoxCita";
+            comboBoxCita.Size = new Size(816, 31);
+            comboBoxCita.TabIndex = 20;
+            // 
+            // comboBoxTipoAtencion
+            // 
+            comboBoxTipoAtencion.FormattingEnabled = true;
+            comboBoxTipoAtencion.Location = new Point(560, 154);
+            comboBoxTipoAtencion.Name = "comboBoxTipoAtencion";
+            comboBoxTipoAtencion.Size = new Size(311, 33);
+            comboBoxTipoAtencion.TabIndex = 21;
+            // 
+            // comboBoxEstadoSesion
+            // 
+            comboBoxEstadoSesion.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBoxEstadoSesion.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            comboBoxEstadoSesion.FormattingEnabled = true;
+            comboBoxEstadoSesion.Items.AddRange(new object[] { "Realizada", "Pendiente" });
+            comboBoxEstadoSesion.Location = new Point(560, 220);
+            comboBoxEstadoSesion.Name = "comboBoxEstadoSesion";
+            comboBoxEstadoSesion.Size = new Size(311, 31);
+            comboBoxEstadoSesion.TabIndex = 22;
+            // 
             // Form4
             // 
             AutoScaleDimensions = new SizeF(11F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(232, 244, 243);
             ClientSize = new Size(984, 636);
+            Controls.Add(comboBoxEstadoSesion);
+            Controls.Add(comboBoxTipoAtencion);
+            Controls.Add(comboBoxCita);
             Controls.Add(button7);
             Controls.Add(button4);
             Controls.Add(dataGridView1);
@@ -400,5 +435,8 @@
         private DataGridViewTextBoxColumn Actividad;
         private Button button4;
         private Button button7;
+        private ComboBox comboBoxCita;
+        private ComboBox comboBoxTipoAtencion;
+        private ComboBox comboBoxEstadoSesion;
     }
 }

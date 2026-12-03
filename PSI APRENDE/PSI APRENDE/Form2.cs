@@ -67,17 +67,35 @@ namespace PSI_APRENDE
 
         private void button5_Click(object sender, EventArgs e)
         {
+
             try
             {
                 using (var conexion = Conexion.Conectar())
                 {
-                    MessageBox.Show("¡Conexión exitosa con MySQL!");
+                    string sql = @"SELECT CHECK_CLAUSE
+                       FROM information_schema.CHECK_CONSTRAINTS
+                       WHERE CONSTRAINT_SCHEMA = DATABASE()
+                       AND CONSTRAINT_NAME = 'chk_sesion_estado'";
+
+                    using (var comando = new MySqlConnector.MySqlCommand(sql, conexion))
+                    using (var lector = comando.ExecuteReader())
+                    {
+                        string resultado = "";
+
+                        while (lector.Read())
+                        {
+                            resultado += lector["CHECK_CLAUSE"].ToString();
+                        }
+
+                        MessageBox.Show(resultado, "Estados permitidos");
+                    }
                 }
             }
             catch (Exception error)
             {
                 MessageBox.Show("Error: " + error.Message);
             }
+
         }
 
         private void Form2_Load(object sender, EventArgs e)
