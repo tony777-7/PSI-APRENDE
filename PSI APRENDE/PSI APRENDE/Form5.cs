@@ -1,10 +1,51 @@
 ﻿using System;
 using System.Windows.Forms;
-
+using MySqlConnector;
 namespace PSI_APRENDE
 {
     public partial class Form5 : Form
     {
+        private void CargarProfesionales()
+        {
+            try
+            {
+                using (var conexion = Conexion.Conectar())
+                {
+                    string sql = @"SELECT id_profesional, nombre,
+                           telefono, especialidad
+                           FROM profesional
+                           ORDER BY id_profesional";
+
+                    using (var comando = new MySqlCommand(sql, conexion))
+                    using (var lector = comando.ExecuteReader())
+                    {
+                        dataGridView1.Rows.Clear();
+                        comboBoxProfesional.Items.Clear();
+
+                        while (lector.Read())
+                        {
+                            string id = lector["id_profesional"].ToString();
+                            string nombre = lector["nombre"].ToString();
+                            string telefono = lector["telefono"].ToString();
+                            string especialidad = lector["especialidad"].ToString();
+
+                            dataGridView1.Rows.Add(
+                                id, nombre, telefono, especialidad
+                            );
+
+                            comboBoxProfesional.Items.Add(
+                                id + " - " + nombre
+                            );
+                        }
+                    }
+                }
+            }
+            catch (Exception error)
+            {
+                MessageBox.Show(
+                    "Error al cargar profesionales: " + error.Message);
+            }
+        }
         public Form5()
         {
             InitializeComponent();
@@ -21,58 +62,74 @@ namespace PSI_APRENDE
         // BOTON GUARDAR PROFESIONAL
         private void button1_Click(object sender, EventArgs e)
         {
-            if (textBox1.Text == "" || textBox2.Text == "" ||
-                textBox3.Text == "" || textBox4.Text == "")
+            if (string.IsNullOrWhiteSpace(textBox2.Text) ||
+        string.IsNullOrWhiteSpace(textBox3.Text) ||
+        string.IsNullOrWhiteSpace(textBox4.Text))
             {
                 MessageBox.Show("Complete todos los campos");
+                return;
             }
-            else if (textBox2.Text.Length < 3)
+
+            if (textBox2.Text.Trim().Length < 3)
             {
                 MessageBox.Show("Ingrese un nombre válido");
+                return;
             }
-            else if (textBox3.Text.Length < 7 || textBox3.Text.Length > 8)
+
+            if (textBox3.Text.Length < 7 ||
+                textBox3.Text.Length > 8)
             {
                 MessageBox.Show("El teléfono debe tener 7 u 8 números");
+                return;
             }
-            else
-            {
-                bool repetido = false;
 
-                foreach (DataGridViewRow fila in dataGridView1.Rows)
+            foreach (char numero in textBox3.Text)
+            {
+                if (!char.IsDigit(numero))
                 {
-                    if (!fila.IsNewRow && fila.Cells[0].Value != null)
+                    MessageBox.Show("El teléfono solo debe contener números");
+                    return;
+                }
+            }
+
+            try
+            {
+                using (var conexion = Conexion.Conectar())
+                {
+                    string sql = @"INSERT INTO profesional
+                           (nombre, telefono, especialidad)
+                           VALUES
+                           (@nombre, @telefono, @especialidad)";
+
+                    using (var comando = new MySqlCommand(sql, conexion))
                     {
-                        string codigoExistente = Convert.ToString(fila.Cells[0].Value);
-                        if (codigoExistente == textBox1.Text)
-                        {
-                            repetido = true;
-                        }
+                        comando.Parameters.AddWithValue(
+                            "@nombre", textBox2.Text.Trim());
+
+                        comando.Parameters.AddWithValue(
+                            "@telefono", textBox3.Text.Trim());
+
+                        comando.Parameters.AddWithValue(
+                            "@especialidad", textBox4.Text.Trim());
+
+                        comando.ExecuteNonQuery();
                     }
                 }
 
-                if (repetido == true)
-                {
-                    MessageBox.Show("El código profesional ya existe");
-                }
-                else
-                {
-                    dataGridView1.Rows.Add(
-                        textBox1.Text,
-                        textBox2.Text,
-                        textBox3.Text,
-                        textBox4.Text
-                    );
-                    comboBoxProfesional.Items.Add(
-                    textBox1.Text + " - " + textBox2.Text
-                    );
+                MessageBox.Show(
+                    "Profesional registrado correctamente en MySQL");
 
-                    MessageBox.Show("Profesional registrado correctamente");
+                textBox1.Clear();
+                textBox2.Clear();
+                textBox3.Clear();
+                textBox4.Clear();
 
-                    textBox1.Clear();
-                    textBox2.Clear();
-                    textBox3.Clear();
-                    textBox4.Clear();
-                }
+                CargarProfesionales();
+            }
+            catch (Exception error)
+            {
+                MessageBox.Show(
+                    "Error al guardar profesional: " + error.Message);
             }
         }
 
@@ -132,6 +189,11 @@ namespace PSI_APRENDE
 
                 MessageBox.Show("Cuenta desactivada correctamente");
             }
+        }
+
+        private void Form5_Load(object sender, EventArgs e)
+        {
+            CargarProfesionales();
         }
     }
 }

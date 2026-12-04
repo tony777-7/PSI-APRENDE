@@ -6,6 +6,7 @@ namespace PSI_APRENDE
 {
     public partial class Form4 : Form
     {
+
         private void CargarCitasForm4()
         {
             try
@@ -19,9 +20,9 @@ namespace PSI_APRENDE
                            pr.nombre AS profesional
                            FROM cita c
                            INNER JOIN paciente p
-                           ON c.id_paciente = p.id_paciente
+                               ON c.id_paciente = p.id_paciente
                            INNER JOIN profesional pr
-                           ON c.id_profesional = pr.id_profesional
+                               ON c.id_profesional = pr.id_profesional
                            ORDER BY p.apellido, p.nombre";
 
                     using (var comando = new MySqlCommand(sql, conexion))
@@ -38,6 +39,7 @@ namespace PSI_APRENDE
 
                             comboBoxCita.Items.Add(cita);
                         }
+
                     }
                 }
             }
@@ -46,6 +48,73 @@ namespace PSI_APRENDE
                 MessageBox.Show("Error al cargar citas: " + error.Message);
             }
         }
+        private void CargarHistorial(int? idCita = null)
+        {
+            try
+            {
+                using (var conexion = Conexion.Conectar())
+                {
+                    string sql = @"SELECT
+                CONCAT(p.nombre, ' ', p.apellido) AS paciente,
+                s.fecha_sesion,
+                t.nombre AS tipo,
+                s.estado,
+                pr.nombre AS profesional,
+                s.resumen
+                FROM sesion s
+                INNER JOIN cita c ON s.id_cita = c.id_cita
+                INNER JOIN paciente p ON c.id_paciente = p.id_paciente
+                INNER JOIN profesional pr
+                    ON c.id_profesional = pr.id_profesional
+                INNER JOIN tipo_atencion t ON s.id_tipo = t.id_tipo";
+
+                    // Si elegimos una cita, mostrar las sesiones
+                    // del paciente al que pertenece
+                    if (idCita.HasValue)
+                    {
+                        sql += @" WHERE c.id_paciente =
+                    (SELECT id_paciente FROM cita
+                     WHERE id_cita = @idCita)";
+                    }
+
+                    sql += " ORDER BY s.fecha_sesion DESC";
+
+                    using (var comando = new MySqlCommand(sql, conexion))
+                    {
+                        if (idCita.HasValue)
+                        {
+                            comando.Parameters.AddWithValue(
+                                "@idCita", idCita.Value);
+                        }
+
+                        using (var lector = comando.ExecuteReader())
+                        {
+                            dataGridView1.Rows.Clear();
+
+                            while (lector.Read())
+                            {
+                                dataGridView1.Rows.Add(
+                                    lector["paciente"].ToString(),
+                                    Convert.ToDateTime(
+                                        lector["fecha_sesion"])
+                                        .ToString("dd/MM/yyyy HH:mm"),
+                                    lector["tipo"].ToString(),
+                                    lector["estado"].ToString(),
+                                    lector["profesional"].ToString(),
+                                    lector["resumen"].ToString()
+                                );
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception error)
+            {
+                MessageBox.Show(
+                    "Error al cargar historial: " + error.Message);
+            }
+        }
+
 
         private void CargarTiposAtencion()
         {
@@ -132,6 +201,40 @@ namespace PSI_APRENDE
 
             try
             {
+                using (var conexion = Conexion.Conectar())
+                {
+                    string sql = "SELECT COUNT(*) FROM sesion WHERE id_cita = @idCita";
+
+                    using (var comando = new MySqlCommand(sql, conexion))
+                    {
+                        comando.Parameters.AddWithValue("@idCita", idCita);
+
+                        int cantidad = Convert.ToInt32(comando.ExecuteScalar());
+
+                        if (cantidad > 0)
+                        {
+                            MessageBox.Show(
+                                "Esta cita ya tiene una sesión registrada.\n" +
+                                "Puede consultarla en el historial.",
+                                "Sesión existente",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Information
+                            );
+
+                            return;
+                        }
+                    }
+                }
+            }
+            catch (Exception error)
+            {
+                MessageBox.Show("Error al verificar la cita: " + error.Message);
+                return;
+            }
+
+
+            try
+            {
                 // Buscar el historial del paciente
                 int idHistorial = BuscarHistorial(idCita);
 
@@ -165,10 +268,11 @@ namespace PSI_APRENDE
                 }
 
                 MessageBox.Show("Sesión guardada correctamente en MySQL");
+                CargarCitasForm4();
+                CargarHistorial();
 
                 comboBoxCita.SelectedIndex = -1;
                 comboBoxTipoAtencion.SelectedIndex = -1;
-                comboBoxEstadoSesion.SelectedIndex = -1;
                 comboBoxEstadoSesion.SelectedIndex = -1;
                 textBox5.Clear();
                 dateTimePicker1.Value = DateTime.Now;
@@ -182,38 +286,22 @@ namespace PSI_APRENDE
         // CONSULTAR HISTORIAL
         private void button2_Click(object sender, EventArgs e)
         {
-            if (textBox1.Text == "")
+            if (comboBoxCita.SelectedIndex == -1)
             {
-                MessageBox.Show("Ingrese el nombre del paciente");
+                // Sin seleccionar cita, mostrar todo el historial
+                CargarHistorial();
+                return;
             }
-            else
+
+            int idCita = int.Parse(
+                comboBoxCita.Text.Split('-')[0].Trim());
+
+            CargarHistorial(idCita);
+
+            if (dataGridView1.Rows.Count == 0)
             {
-                int encontrado = 0;
-
-                foreach (DataGridViewRow fila in dataGridView1.Rows)
-                {
-                    if (!fila.IsNewRow && fila.Cells[0].Value != null)
-                    {
-                        if (fila.Cells[0].Value.ToString() == textBox1.Text)
-                        {
-                            encontrado = 1;
-                            fila.Selected = true;
-                        }
-                        else
-                        {
-                            fila.Selected = false;
-                        }
-                    }
-                }
-
-                if (encontrado == 1)
-                {
-                    MessageBox.Show("Paciente encontrado");
-                }
-                else
-                {
-                    MessageBox.Show("No se encontraron atenciones");
-                }
+                MessageBox.Show(
+                    "Este paciente no tiene sesiones registradas");
             }
         }
 
@@ -226,11 +314,42 @@ namespace PSI_APRENDE
         {
             CargarCitasForm4();
             CargarTiposAtencion();
+            CargarHistorial();
         }
 
         private void button7_Click(object sender, EventArgs e)
         {
             this.Close();
         }
+
+
+
+
+        private void comboBoxCita_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            textBox4.Clear();
+
+            if (comboBoxCita.SelectedIndex == -1)
+            {
+                return;
+            }
+
+            string seleccion = comboBoxCita.Text;
+
+            int posicion = seleccion.LastIndexOf(" - ");
+
+            if (posicion >= 0)
+            {
+                textBox4.Text = seleccion.Substring(posicion + 3);
+            }
+        }
+
+
+
+        private void comboBoxCita_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            comboBoxCita_SelectedIndexChanged(sender, e);
+        }
+
     }
 }

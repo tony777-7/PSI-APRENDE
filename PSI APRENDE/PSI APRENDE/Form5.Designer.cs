@@ -39,6 +39,7 @@
             label1 = new Label();
             label6 = new Label();
             tabPage2 = new TabPage();
+            comboBoxRol = new ComboBox();
             comboBoxProfesional = new ComboBox();
             dataGridView2 = new DataGridView();
             Usuario = new DataGridViewTextBoxColumn();
@@ -57,7 +58,6 @@
             label7 = new Label();
             label5 = new Label();
             button4 = new Button();
-            comboBoxRol = new ComboBox();
             tabControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
@@ -282,6 +282,17 @@
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Usuarios";
             // 
+            // comboBoxRol
+            // 
+            comboBoxRol.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBoxRol.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            comboBoxRol.FormattingEnabled = true;
+            comboBoxRol.Items.AddRange(new object[] { "Administrador", "", "Psicólogo" });
+            comboBoxRol.Location = new Point(496, 141);
+            comboBoxRol.Name = "comboBoxRol";
+            comboBoxRol.Size = new Size(376, 25);
+            comboBoxRol.TabIndex = 23;
+            // 
             // comboBoxProfesional
             // 
             comboBoxProfesional.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -479,17 +490,6 @@
             button4.UseVisualStyleBackColor = false;
             button4.Click += button4_Click;
             // 
-            // comboBoxRol
-            // 
-            comboBoxRol.DropDownStyle = ComboBoxStyle.DropDownList;
-            comboBoxRol.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            comboBoxRol.FormattingEnabled = true;
-            comboBoxRol.Items.AddRange(new object[] { "Administrador", "", "Psicólogo" });
-            comboBoxRol.Location = new Point(496, 141);
-            comboBoxRol.Name = "comboBoxRol";
-            comboBoxRol.Size = new Size(376, 25);
-            comboBoxRol.TabIndex = 23;
-            // 
             // Form5
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -504,6 +504,7 @@
             Name = "Form5";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "PSI APRENDE - Administracion del Sistema";
+            Load += Form5_Load;
             tabControl1.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
             tabPage1.PerformLayout();

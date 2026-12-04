@@ -266,101 +266,174 @@ namespace PSI_APRENDE
                 return;
             }
 
-            // Guardar en MySQL
+
+            // Guardar paciente y crear su historial
             try
             {
                 using (var conexion = Conexion.Conectar())
+                using (var transaccion = conexion.BeginTransaction())
                 {
-                    string sql = @"INSERT INTO paciente
-                           (nombre, apellido, telefono, fecha_nacimiento)
-                           VALUES
-                           (@nombre, @apellido, @telefono, @fecha)";
-
-                    using (var comando = new MySqlCommand(sql, conexion))
+                    try
                     {
-                        comando.Parameters.AddWithValue("@nombre", txtNombre.Text);
-                        comando.Parameters.AddWithValue("@apellido", textBox2.Text);
-                        comando.Parameters.AddWithValue("@telefono", textBox3.Text);
-                        comando.Parameters.AddWithValue("@fecha", dateTimePicker1.Value.Date);
+                        // 1. Registrar paciente
+                        string sqlPaciente = @"INSERT INTO paciente
+                    (nombre, apellido, telefono, fecha_nacimiento)
+                    VALUES (@nombre, @apellido, @telefono, @fecha)";
 
-                        comando.ExecuteNonQuery();
+                        long idPaciente;
+
+                        using (var comando = new MySqlCommand(
+                            sqlPaciente, conexion, transaccion))
+                        {
+                            comando.Parameters.AddWithValue("@nombre", txtNombre.Text.Trim());
+                            comando.Parameters.AddWithValue("@apellido", textBox2.Text.Trim());
+                            comando.Parameters.AddWithValue("@telefono", textBox3.Text.Trim());
+                            comando.Parameters.AddWithValue("@fecha", dateTimePicker1.Value.Date);
+
+                            comando.ExecuteNonQuery();
+                            idPaciente = comando.LastInsertedId;
+                        }
+
+                        // 2. Crear historial del paciente
+                        string sqlHistorial = @"INSERT INTO historial_paciente
+                    (id_paciente, codigo, estado)
+                    VALUES (@id, @codigo, @estado)";
+
+                        using (var comando = new MySqlCommand(
+                            sqlHistorial, conexion, transaccion))
+                        {
+                            comando.Parameters.AddWithValue("@id", idPaciente);
+                            comando.Parameters.AddWithValue("@codigo", "HIST-" + idPaciente);
+                            comando.Parameters.AddWithValue("@estado", "Activo");
+
+                            comando.ExecuteNonQuery();
+                        }
+
+                        // 3. Confirmar los dos registros
+                        transaccion.Commit();
+                    }
+                    catch
+                    {
+                        transaccion.Rollback();
+                        throw;
                     }
                 }
 
-                MessageBox.Show("Paciente guardado correctamente en MySQL");
+                MessageBox.Show("Paciente e historial registrados correctamente");
 
                 LimpiarCampos();
                 CargarPacientes();
+                CargarPacientesCita();
             }
             catch (Exception error)
             {
                 MessageBox.Show("Error al guardar paciente: " + error.Message);
             }
-           
+
         }
 
         // BOTON MODIFICAR
         private void button2_Click(object sender, EventArgs e)
         {
-            if (dataGridView2.CurrentRow == null ||
-    dataGridView2.CurrentRow.IsNewRow)
+            if (dataGridView1.CurrentRow == null ||
+        dataGridView1.CurrentRow.IsNewRow)
             {
-                MessageBox.Show("Seleccione una cita");
+                MessageBox.Show("Seleccione un paciente");
                 return;
             }
 
-            if (comboBoxPacienteCita.SelectedIndex == -1 ||
-                comboBoxProfesionalCita.SelectedIndex == -1 ||
-                comboBoxEstadoCita.SelectedIndex == -1)
+            // Validar los campos
+            if (string.IsNullOrWhiteSpace(txtNombre.Text) ||
+                string.IsNullOrWhiteSpace(textBox2.Text) ||
+                string.IsNullOrWhiteSpace(textBox3.Text))
             {
                 MessageBox.Show("Complete todos los campos");
                 return;
             }
-            int idCita = Convert.ToInt32(
-                dataGridView2.CurrentRow.Cells["IdCita"].Value);
 
-            int idPaciente = int.Parse(
-                comboBoxPacienteCita.Text.Split('-')[0].Trim());
+            foreach (char letra in txtNombre.Text)
+            {
+                if (!char.IsLetter(letra) && letra != ' ')
+                {
+                    MessageBox.Show("El nombre solo debe contener letras");
+                    return;
+                }
+            }
 
-            int idProfesional = int.Parse(
-                comboBoxProfesionalCita.Text.Split('-')[0].Trim());
+            foreach (char letra in textBox2.Text)
+            {
+                if (!char.IsLetter(letra) && letra != ' ')
+                {
+                    MessageBox.Show("El apellido solo debe contener letras");
+                    return;
+                }
+            }
+
+            if (textBox3.Text.Length < 7 || textBox3.Text.Length > 15)
+            {
+                MessageBox.Show("El teléfono debe tener entre 7 y 15 números");
+                return;
+            }
+
+            foreach (char numero in textBox3.Text)
+            {
+                if (!char.IsDigit(numero))
+                {
+                    MessageBox.Show("El teléfono solo debe contener números");
+                    return;
+                }
+            }
+
+            if (dateTimePicker1.Value.Date > DateTime.Today)
+            {
+                MessageBox.Show("La fecha de nacimiento no puede ser futura");
+                return;
+            }
+
+            // Obtener el ID del paciente seleccionado
+            if (!int.TryParse(
+                Convert.ToString(dataGridView1.CurrentRow.Cells[0].Value),
+                out int idPaciente))
+            {
+                MessageBox.Show("No se pudo identificar al paciente");
+                return;
+            }
 
             try
             {
                 using (var conexion = Conexion.Conectar())
                 {
-                    string sql = @"UPDATE cita
-                           SET id_paciente = @paciente,
-                               id_profesional = @profesional,
-                               fecha_hora = @fecha,
-                               estado = @estado
-                           WHERE id_cita = @id";
-
+                    string sql = @"UPDATE paciente
+                           SET nombre = @nombre,
+                               apellido = @apellido,
+                               telefono = @telefono,
+                               fecha_nacimiento = @fecha
+                           WHERE id_paciente = @id";
                     using (var comando = new MySqlCommand(sql, conexion))
                     {
-                        comando.Parameters.AddWithValue("@paciente", idPaciente);
-                        comando.Parameters.AddWithValue("@profesional", idProfesional);
-                        comando.Parameters.AddWithValue("@fecha", dtpFechaCita.Value);
-                        comando.Parameters.AddWithValue("@estado", comboBoxEstadoCita.Text);
-                        comando.Parameters.AddWithValue("@id", idCita);
+                        comando.Parameters.AddWithValue("@nombre", txtNombre.Text.Trim());
+                        comando.Parameters.AddWithValue("@apellido", textBox2.Text.Trim());
+                        comando.Parameters.AddWithValue("@telefono", textBox3.Text.Trim());
+                        comando.Parameters.AddWithValue("@fecha", dateTimePicker1.Value.Date);
+                        comando.Parameters.AddWithValue("@id", idPaciente);
 
                         int filas = comando.ExecuteNonQuery();
 
                         if (filas == 0)
                         {
-                            MessageBox.Show("No se encontró la cita en MySQL");
+                            MessageBox.Show("No se encontró el paciente en MySQL");
                             return;
                         }
                     }
                 }
-
-                MessageBox.Show("Cita modificada correctamente en MySQL");
-
-                CargarCitas();
+                MessageBox.Show("Paciente modificado correctamente");
+                LimpiarCampos();
+                CargarPacientes();
+                CargarPacientesCita();
             }
             catch (Exception error)
             {
-                MessageBox.Show("Error al modificar cita: " + error.Message);
+                MessageBox.Show("Error al modificar paciente: " + error.Message);
             }
         }
 
@@ -438,23 +511,68 @@ namespace PSI_APRENDE
         private void button5_Click(object sender, EventArgs e)
         {
             if (dataGridView2.CurrentRow == null ||
-       dataGridView2.CurrentRow.IsNewRow)
+        dataGridView2.CurrentRow.IsNewRow)
             {
                 MessageBox.Show("Seleccione una cita");
                 return;
             }
 
-            if (ValidarCita() == true)
+            // Comprobar los campos
+            if (comboBoxPacienteCita.SelectedIndex == -1 ||
+                comboBoxProfesionalCita.SelectedIndex == -1 ||
+                comboBoxEstadoCita.SelectedIndex == -1)
             {
-                int fila = dataGridView2.CurrentRow.Index;
-                dataGridView2.Rows[fila].Cells[0].Value = textBox4.Text;
-                dataGridView2.Rows[fila].Cells[1].Value = textBox5.Text;
-                dataGridView2.Rows[fila].Cells[2].Value =
-                    dtpFechaCita.Value.ToString("dd/MM/yyyy HH:mm");
-                dataGridView2.Rows[fila].Cells[3].Value =
-                    comboBoxEstadoCita.Text;
-                MessageBox.Show("Cita modificada correctamente");
-                LimpiarCita();
+                MessageBox.Show("Complete todos los campos");
+                return;
+            }
+
+            // Obtener ID de la cita seleccionada
+            int idCita = Convert.ToInt32(
+                dataGridView2.CurrentRow.Cells["IdCita"].Value);
+
+            // Obtener ID del paciente y profesional
+            int idPaciente = int.Parse(
+                comboBoxPacienteCita.Text.Split('-')[0].Trim());
+
+            int idProfesional = int.Parse(
+                comboBoxProfesionalCita.Text.Split('-')[0].Trim());
+
+            try
+            {
+                using (var conexion = Conexion.Conectar())
+                {
+                    string sql = @"UPDATE cita
+                           SET id_paciente = @paciente,
+                               id_profesional = @profesional,
+                               fecha_hora = @fecha,
+                               estado = @estado
+                           WHERE id_cita = @id";
+
+                    using (var comando = new MySqlCommand(sql, conexion))
+                    {
+                        comando.Parameters.AddWithValue("@paciente", idPaciente);
+                        comando.Parameters.AddWithValue("@profesional", idProfesional);
+                        comando.Parameters.AddWithValue("@fecha", dtpFechaCita.Value);
+                        comando.Parameters.AddWithValue("@estado", comboBoxEstadoCita.Text);
+                        comando.Parameters.AddWithValue("@id", idCita);
+
+                        int filas = comando.ExecuteNonQuery();
+
+                        if (filas == 0)
+                        {
+                            MessageBox.Show("No se encontró la cita");
+                            return;
+                        }
+                    }
+                }
+
+                MessageBox.Show("Cita modificada correctamente en MySQL");
+
+                CargarCitas();
+            }
+            catch (Exception error)
+            {
+                MessageBox.Show("Error al modificar cita: " + error.Message);
             }
         }
 
